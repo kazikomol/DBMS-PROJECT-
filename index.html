@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grocer360</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <nav class="navbar">
+            <div class="container">
+                <div class="logo">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span>Grocer360</span>
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn-secondary" onclick="showLogin()">Login</button>
+                    <button class="btn-primary" onclick="showSignup()">Sign Up</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Grocer360</h1>
+                <p>Complete ERP solution for grocery store management with customer and shop owner interfaces</p>
+                <div class="feature-highlights">
+                    <div class="highlight-card">
+                        <i class="fas fa-store"></i>
+                        <h3>Shop Owner</h3>
+                        <p>Manage inventory, orders, sales, and reports</p>
+                    </div>
+                    <div class="highlight-card">
+                        <i class="fas fa-users"></i>
+                        <h3>Customer</h3>
+                        <p>Browse products, make purchases, view offers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Modal -->
+        <div class="modal" id="loginModal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModals()">&times;</span>
+                <h2>Login to Grocer360</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label>Login As:</label>
+                        <div class="role-selection">
+                            <label class="role-option">
+                                <input type="radio" name="loginRole" value="customer" checked>
+                                <span><i class="fas fa-user"></i> Customer</span>
+                            </label>
+                            <label class="role-option">
+                                <input type="radio" name="loginRole" value="shopowner">
+                                <span><i class="fas fa-store"></i> Shop Owner</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginEmail">Email:</label>
+                        <input type="email" id="loginEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password:</label>
+                        <input type="password" id="loginPassword" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Login</button>
+                    <p class="form-footer">Don't have an account? <a href="#" onclick="showSignup(); closeModals();">Sign Up</a></p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Signup Modal -->
+        <div class="modal" id="signupModal">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeModals()">&times;</span>
+                <h2>Sign Up for Grocer360</h2>
+                <form id="signupForm">
+                    <div class="form-group">
+                        <label>Sign Up As:</label>
+                        <div class="role-selection">
+                            <label class="role-option">
+                                <input type="radio" name="signupRole" value="customer" checked>
+                                <span><i class="fas fa-user"></i> Customer</span>
+                            </label>
+                            <label class="role-option">
+                                <input type="radio" name="signupRole" value="shopowner">
+                                <span><i class="fas fa-store"></i> Shop Owner</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupName">Full Name:</label>
+                        <input type="text" id="signupName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email:</label>
+                        <input type="email" id="signupEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password:</label>
+                        <input type="password" id="signupPassword" required minlength="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Confirm Password:</label>
+                        <input type="password" id="signupConfirmPassword" required>
+                    </div>
+                    <div class="form-group" id="shopNameGroup" style="display: none;">
+                        <label for="signupShopName">Shop Name:</label>
+                        <input type="text" id="signupShopName">
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Sign Up</button>
+                    <p class="form-footer">Already have an account? <a href="#" onclick="showLogin(); closeModals();">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Dashboard (Hidden by default) -->
+    <div class="dashboard customer-dashboard" id="customerDashboard" style="display: none;">
+        <nav class="dashboard-nav">
+            <div class="nav-header">
+                <div class="logo">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span>Grocer360 - Customer</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <div class="sidebar" id="customerSidebar">
+                <ul>
+                    <li><a href="#" onclick="showCustomerSection('shops'); return false;"><i class="fas fa-store"></i> Browse Shops</a></li>
+                    <li><a href="#" onclick="showCustomerSection('catalog'); return false;"><i class="fas fa-th-large"></i> Product Catalog</a></li>
+                    <li><a href="#" onclick="showCustomerSection('offers'); return false;"><i class="fas fa-tags"></i> Special Offers</a></li>
+                    <li><a href="#" onclick="showCustomerSection('cart'); return false;"><i class="fas fa-shopping-cart"></i> Cart</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- Customer Shops Section -->
+                <div class="section" id="shopsSection">
+                    <h2>Browse Shops</h2>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" placeholder="Search shops by name..." id="shopSearch" oninput="filterShops()">
+                    </div>
+                    <div class="shops-grid" id="shopsGrid"></div>
+                </div>
+
+                <!-- Customer Catalog Section -->
+                <div class="section" id="catalogSection" style="display: none;">
+                    <h2>Product Catalog</h2>
+                    <div class="filter-bar">
+                        <input type="text" class="search-input" placeholder="Search products..." id="customerSearch">
+                        <select id="categoryFilter">
+                            <option value="all">All Categories</option>
+                        </select>
+                        <select id="brandFilter">
+                            <option value="all">All Brands</option>
+                        </select>
+                        <input type="range" id="priceFilter" min="0" max="100" value="100">
+                        <span id="priceRangeDisplay">Max: ৳100</span>
+                        <label><input type="checkbox" id="stockFilter"> In Stock Only</label>
+                    </div>
+                    <div class="product-grid" id="customerProductGrid"></div>
+                </div>
+
+                <!-- Customer Offers Section -->
+                <div class="section" id="offersSection" style="display: none;">
+                    <h2>Special Offers & Discounts</h2>
+                    <div class="offers-grid" id="offersGrid"></div>
+                </div>
+
+                <!-- Customer Cart Section -->
+                <div class="section" id="cartSection" style="display: none;">
+                    <h2>Shopping Cart</h2>
+                    <div id="customerCartItems"></div>
+                    <div class="cart-summary">
+                        <h3>Total: $<span id="customerCartTotal">0.00</span></h3>
+                        <button class="btn-primary" onclick="processPurchase()">Complete Purchase</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Shop Owner Dashboard (Hidden by default) -->
+    <div class="dashboard shopowner-dashboard" id="shopOwnerDashboard" style="display: none;">
+        <nav class="dashboard-nav">
+            <div class="nav-header">
+                <div class="logo">
+                    <i class="fas fa-shopping-basket"></i>
+                    <span>Grocer360 - Shop Owner</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            <div class="sidebar" id="ownerSidebar">
+                <ul>
+                    <li><a href="#" onclick="showOwnerSection('dashboard'); return false;"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                    <li><a href="#" onclick="showOwnerSection('orders'); return false;"><i class="fas fa-shopping-cart"></i> Orders</a></li>
+                    <li><a href="#" onclick="showOwnerSection('products'); return false;"><i class="fas fa-box"></i> Products</a></li>
+                    <li><a href="#" onclick="showOwnerSection('addproduct'); return false;"><i class="fas fa-plus-circle"></i> Add Product</a></li>
+                    <li><a href="#" onclick="showOwnerSection('bulkupload'); return false;"><i class="fas fa-file-upload"></i> Bulk Upload</a></li>
+                    <li><a href="#" onclick="showOwnerSection('discounts'); return false;"><i class="fas fa-tags"></i> Discounts</a></li>
+                    <li><a href="#" onclick="showOwnerSection('barcode'); return false;"><i class="fas fa-barcode"></i> Barcode</a></li>
+                    <li><a href="#" onclick="showOwnerSection('inventory'); return false;"><i class="fas fa-warehouse"></i> Inventory</a></li>
+                    <li><a href="#" onclick="showOwnerSection('stockreports'); return false;"><i class="fas fa-chart-bar"></i> Stock Reports</a></li>
+                    <li><a href="#" onclick="showOwnerSection('ledger'); return false;"><i class="fas fa-book"></i> Item Ledger</a></li>
+                    <li><a href="#" onclick="showOwnerSection('pos'); return false;"><i class="fas fa-cash-register"></i> POS</a></li>
+                    <li><a href="#" onclick="showOwnerSection('finance'); return false;"><i class="fas fa-dollar-sign"></i> Finance</a></li>
+                    <li><a href="#" onclick="showOwnerSection('users'); return false;"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="#" onclick="showOwnerSection('qrcode'); return false;"><i class="fas fa-qrcode"></i> My QR Code</a></li>
+                </ul>
+            </div>
+
+            <div class="main-content">
+                <!-- Dashboard Section -->
+                <div class="section" id="dashboardSection">
+                    <h2>Dashboard</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <h3>Today's Sales</h3>
+                            <p class="stat-value" id="todaySales">$0.00</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Weekly Sales</h3>
+                            <p class="stat-value" id="weeklySales">$0.00</p>
+                        </div>
+                        <div class="stat-card">
+                            <h3>Monthly Sales</h3>
+                            <p class="stat-value" id="monthlySales">$0.00</p>
+                        </div>
+                        <div class="stat-card alert">
+                            <h3>Stock Alerts</h3>
+                            <p class="stat-value" id="stockAlerts">0</p>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+                    <div class="recent-orders">
+                        <h3>Recent Orders</h3>
+                        <div id="recentOrdersList"></div>
+                    </div>
+                </div>
+
+                <!-- Orders Section -->
+                <div class="section" id="ordersSection" style="display: none;">
+                    <h2>Order Management</h2>
+                    <button class="btn-primary" onclick="showCreateOrder()">Create New Order</button>
+                    <div class="orders-list" id="ordersList"></div>
+                </div>
+
+                <!-- Products Section -->
+                <div class="section" id="productsSection" style="display: none;">
+                    <h2>Product Management</h2>
+                    <input type="text" class="search-input" placeholder="Search products..." id="productSearch">
+                    <div class="products-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>SKU</th>
+                                    <th>Brand</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Add Product Section -->
+                <div class="section" id="addproductSection" style="display: none;">
+                    <h2>Add New Product</h2>
+                    <form id="addProductForm" class="form-container">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Product Name *</label>
+                                <input type="text" id="productName" required>
+                            </div>
+                            <div class="form-group">
+                                <label>SKU *</label>
+                                <input type="text" id="productSKU" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Brand *</label>
+                                <input type="text" id="productBrand" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Category *</label>
+                                <select id="productCategory" required>
+                                    <option value="">Select Category</option>
+                                    <option value="fruits">Fruits</option>
+                                    <option value="vegetables">Vegetables</option>
+                                    <option value="dairy">Dairy</option>
+                                    <option value="meat">Meat & Fish</option>
+                                    <option value="bakery">Bakery</option>
+                                    <option value="beverages">Beverages</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Price *</label>
+                                <input type="number" id="productPrice" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Stock Quantity *</label>
+                                <input type="number" id="productStock" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Variations (comma separated)</label>
+                            <input type="text" id="productVariations" placeholder="e.g., Small, Medium, Large">
+                        </div>
+                        <button type="submit" class="btn-primary">Add Product</button>
+                    </form>
+                </div>
+
+                <!-- Bulk Upload Section -->
+                <div class="section" id="bulkuploadSection" style="display: none;">
+                    <h2>Bulk Upload Products</h2>
+                    <div class="upload-instructions">
+                        <p>Upload an Excel file with products. Format: Name, SKU, Brand, Category, Price, Stock, Variations</p>
+                        <input type="file" id="bulkUploadFile" accept=".xlsx,.xls,.csv">
+                        <button class="btn-primary" onclick="handleBulkUpload()">Upload Products</button>
+                    </div>
+                </div>
+
+                <!-- Discounts Section -->
+                <div class="section" id="discountsSection" style="display: none;">
+                    <h2>Discount Management</h2>
+                    <button class="btn-primary" onclick="showCreateDiscount()">Create Discount</button>
+                    <div class="discounts-list" id="discountsList"></div>
+                </div>
+
+                <!-- Barcode Section -->
+                <div class="section" id="barcodeSection" style="display: none;">
+                    <h2>Barcode Management</h2>
+                    <div class="barcode-tools">
+                        <div class="form-group">
+                            <label>Select Product:</label>
+                            <select id="barcodeProduct">
+                                <option value="">Select Product</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary" onclick="generateBarcode()">Generate Barcode</button>
+                        <div id="barcodeDisplay"></div>
+                        <button class="btn-secondary" onclick="printBarcode()">Print Barcode</button>
+                        <div class="barcode-scanner">
+                            <input type="text" id="barcodeScanInput" placeholder="Scan or enter barcode">
+                            <button class="btn-primary" onclick="scanBarcode()">Scan</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory Section -->
+                <div class="section" id="inventorySection" style="display: none;">
+                    <h2>Stock & Inventory Management</h2>
+                    <div class="inventory-controls">
+                        <button class="btn-primary" onclick="showStockIn()">Stock In</button>
+                        <button class="btn-primary" onclick="showStockOut()">Stock Out</button>
+                    </div>
+                    <div class="inventory-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Current Stock</th>
+                                    <th>Status</th>
+                                    <th>Last Updated</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Stock Reports Section -->
+                <div class="section" id="stockreportsSection" style="display: none;">
+                    <h2>Stock Reports</h2>
+                    <div class="report-filters">
+                        <select id="reportCategory">
+                            <option value="all">All Categories</option>
+                        </select>
+                        <input type="date" id="reportDate">
+                        <button class="btn-primary" onclick="generateStockReport()">Generate Report</button>
+                        <button class="btn-secondary" onclick="exportReport('stock')">Export CSV</button>
+                    </div>
+                    <div id="stockReportContent"></div>
+                </div>
+
+                <!-- Item Ledger Section -->
+                <div class="section" id="ledgerSection" style="display: none;">
+                    <h2>Item Ledger</h2>
+                    <div class="ledger-filters">
+                        <select id="ledgerProduct">
+                            <option value="all">All Products</option>
+                        </select>
+                        <select id="ledgerBrand">
+                            <option value="all">All Brands</option>
+                        </select>
+                        <select id="ledgerCategory">
+                            <option value="all">All Categories</option>
+                        </select>
+                    </div>
+                    <div class="ledger-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Opening Balance</th>
+                                    <th>Stock In</th>
+                                    <th>Stock Out</th>
+                                    <th>Closing Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ledgerTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- POS Section -->
+                <div class="section" id="posSection" style="display: none;">
+                    <h2>Point of Sale (POS)</h2>
+                    <div class="pos-container">
+                        <div class="pos-left">
+                            <div class="barcode-scanner-pos">
+                                <input type="text" id="posBarcodeInput" placeholder="Scan barcode or search product" onkeypress="if(event.key==='Enter') addToPOSCart()">
+                                <button class="btn-primary" onclick="addToPOSCart()">Add</button>
+                            </div>
+                            <div class="pos-products" id="posProducts"></div>
+                        </div>
+                        <div class="pos-right">
+                            <h3>Current Sale</h3>
+                            <div id="posCart"></div>
+                            <div class="pos-total">
+                                <h3>Total: $<span id="posTotal">0.00</span></h3>
+                                <button class="btn-primary btn-large" onclick="processPOSSale()">Complete Sale</button>
+                                <button class="btn-secondary" onclick="printReceipt()">Print Receipt</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Finance Section -->
+                <div class="section" id="financeSection" style="display: none;">
+                    <h2>Profit & Loss / Shop Finance</h2>
+                    <div class="finance-period">
+                        <select id="financePeriod">
+                            <option value="daily">Daily</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="monthly">Monthly</option>
+                            <option value="yearly">Yearly</option>
+                        </select>
+                    </div>
+                    <div class="finance-summary">
+                        <div class="finance-card">
+                            <h3>Total Sales</h3>
+                            <p id="totalSales">$0.00</p>
+                        </div>
+                        <div class="finance-card">
+                            <h3>Total Expenses</h3>
+                            <p id="totalExpenses">$0.00</p>
+                        </div>
+                        <div class="finance-card highlight">
+                            <h3>Net Profit/Loss</h3>
+                            <p id="netProfit">$0.00</p>
+                        </div>
+                    </div>
+                    <button class="btn-primary" onclick="addExpense()">Add Expense</button>
+                    <div class="expenses-list" id="expensesList"></div>
+                </div>
+
+                <!-- Users Section -->
+                <div class="section" id="usersSection" style="display: none;">
+                    <h2>User & Access Control</h2>
+                    <button class="btn-primary" onclick="showAddUser()">Add User</button>
+                    <div class="users-table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Access Level</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- QR Code Section -->
+                <div class="section" id="qrcodeSection" style="display: none;">
+                    <h2>My Shop QR Code</h2>
+                    <div class="qr-code-container">
+                        <p class="qr-code-info">This is your unique lifetime QR code. Share it with customers to help them find your shop easily!</p>
+                        <div id="shopQRCodeDisplay" class="qr-code-display"></div>
+                        <div class="qr-code-actions">
+                            <button class="btn-primary" onclick="downloadQRCode()">
+                                <i class="fas fa-download"></i> Download QR Code
+                            </button>
+                            <button class="btn-secondary" onclick="printQRCode()">
+                                <i class="fas fa-print"></i> Print QR Code
+                            </button>
+                        </div>
+                        <div class="qr-code-details">
+                            <p><strong>Shop Name:</strong> <span id="qrShopName"></span></p>
+                            <p><strong>Shop ID:</strong> <span id="qrShopId"></span></p>
+                            <p><strong>Generated:</strong> <span id="qrGeneratedDate"></span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Popup -->
+    <div class="notification-popup" id="notificationPopup"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
